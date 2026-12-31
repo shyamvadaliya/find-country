@@ -33,3 +33,23 @@ output return a country array
     "continent_code": "AS",
     "alpha_3": "IND"
 ```
+
+## Data
+
+Country records follow ISO 3166-1 (names, alpha-2 and alpha-3 codes) and
+ISO 4217 (currency codes). A few territories have no capital or no universal
+currency; those fields are an empty string rather than a guessed value, and the
+key is always present.
+
+`getCountryName` also accepts former and alternate names, so lookups written
+against older releases keep working:
+
+```
+findCountry.getCountryName('Turkey');         // -> Türkiye
+findCountry.getCountryName('Czech Republic'); // -> Czechia
+findCountry.getCountryName('Swaziland');      // -> Eswatini
+```
+
+Codes that ISO 3166-1 has withdrawn are not listed: `AN` (Netherlands Antilles,
+dissolved 2010) and `CS` (Serbia and Montenegro, dissolved 2006) were removed
+in 2.0.0.
