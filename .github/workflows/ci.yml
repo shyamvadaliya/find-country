@@ -1,0 +1,43 @@
+name: CI
+
+# Tests and type-checks only. This workflow never publishes: there is no
+# npm token, no `npm publish` and no release trigger. Publishing stays manual.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 18 is the floor claimed by `engines` in package.json; 22, 24 and 26
+        # are the Node release lines still under LTS support.
+        node-version: ['18', '20', '22', '24', '26']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      # The package has no dependencies and no lockfile, so there is nothing
+      # to install before running the tests.
+      - run: npm test
+
+  types:
+    name: type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      # TypeScript is fetched on demand by `npx` so that it stays out of both
+      # dependencies and devDependencies.
+      - run: npm run test:types
