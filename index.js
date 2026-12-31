@@ -1,7 +1,7 @@
 "use strict";
 
 const countryJSON = require('./assets/country.json');
-const stateJSON = require('./assets/state.json');
+
 function getAll() {
     return countryJSON;
 }
